@@ -1,0 +1,34 @@
+{
+  "include": [
+    "backend/**/*.py",
+    "app/**/*.tsx",
+    "app/**/*.ts"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/__pycache__",
+    ".venv",
+    "venv"
+  ],
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none",
+  "reportAttributeAccessIssue": "none",
+  "reportIndexIssue": "none",
+  "reportArgumentType": "none",
+  "pythonVersion": "3.10",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "basic",
+  "stubPath": "",
+  "venvPath": "",
+  "executionEnvironments": [
+    {
+      "root": "backend",
+      "pythonVersion": "3.10",
+      "pythonPlatform": "Windows",
+      "extraPaths": [
+        "backend",
+        "backend/app"
+      ]
+    }
+  ]
+}

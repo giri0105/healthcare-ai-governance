@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    /* Healthcare Theme - Light Mode */
+    /* Soft medical blue background for calm, clinical feel */
+    --background: 210 100% 98%;
+    --foreground: 224 71% 20%;
+    
+    /* Pure white cards with subtle shadow for depth */
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 20%;
+    
+    /* Clean popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 20%;
+    
+    /* Medical Blue - Professional and trustworthy */
+    --primary: 211 100% 43%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Healthcare Teal for secondary elements */
+    --secondary: 187 71% 94%;
+    --secondary-foreground: 224 71% 20%;
+    
+    /* Soft muted backgrounds */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Healthcare Green accent for positive actions */
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Soft medical red for errors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Subtle borders for clean separation */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 211 100% 43%;
+    
+    /* Healthcare chart colors - Medical palette */
+    --chart-1: 211 100% 43%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 187 85% 35%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 280 65% 60%;
+    
+    --radius: 0.75rem;
+    
+    /* Healthcare status colors */
+    --success: 160 84% 31%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Medical sidebar - Clean white with blue accents */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 20%;
+    --sidebar-primary: 211 100% 43%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 224 71% 20%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 211 100% 43%;
+  }
+  
+  .dark {
+    /* Healthcare Theme - Dark Mode (Night shift mode) */
+    /* Deep navy background for reduced eye strain */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+    
+    /* Slightly lighter cards */
+    --card: 222 47% 15%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 47% 15%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Brighter medical blue for dark mode visibility */
+    --primary: 211 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Dark teal secondary */
+    --secondary: 215 16% 25%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 215 16% 25%;
+    --muted-foreground: 217 10% 64%;
+    
+    /* Bright healthcare green for visibility */
+    --accent: 160 84% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 215 16% 25%;
+    --input: 215 16% 25%;
+    --ring: 211 100% 50%;
+    
+    --chart-1: 211 100% 50%;
+    --chart-2: 160 84% 45%;
+    --chart-3: 187 85% 45%;
+    --chart-4: 38 92% 55%;
+    --chart-5: 280 65% 65%;
+    
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 11%;
+    
+    --sidebar-background: 222 47% 15%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 211 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 16% 25%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 16% 25%;
+    --sidebar-ring: 211 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  
+  /* Healthcare themed headings */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    color: hsl(var(--foreground));
+  }
+  
+  /* Medical-grade focus states for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+  
+  /* Smooth scrolling for better UX */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Healthcare themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 5px;
+    transition: background 0.2s;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
+  }
+  
+  /* Medical card shadows for depth */
+  .medical-card {
+    box-shadow: 0 1px 3px 0 rgba(0, 102, 204, 0.1), 0 1px 2px 0 rgba(0, 102, 204, 0.06);
+    transition: box-shadow 0.2s ease-in-out;
+  }
+  
+  .medical-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 102, 204, 0.15), 0 2px 4px -1px rgba(0, 102, 204, 0.1);
+  }
+}

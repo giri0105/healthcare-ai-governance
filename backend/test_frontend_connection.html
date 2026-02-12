@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Connection Test</title>
+</head>
+<body>
+    <h1>Testing Backend Connection from Browser</h1>
+    <div id="results"></div>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        async function testConnection() {
+            try {
+                results.innerHTML += '<p>🔍 Testing connection to http://localhost:8000/api/chatbot/status...</p>';
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                
+                const response = await fetch('http://localhost:8000/api/chatbot/status', {
+                    method: 'GET',
+                    signal: controller.signal,
+                    mode: 'cors',
+                    credentials: 'include',
+                });
+                
+                clearTimeout(timeoutId);
+                
+                results.innerHTML += `<p>✅ Status: ${response.status} ${response.statusText}</p>`;
+                
+                const data = await response.json();
+                results.innerHTML += `<p>✅ Response: <pre>${JSON.stringify(data, null, 2)}</pre></p>`;
+                results.innerHTML += '<p style="color: green; font-weight: bold;">✅ BACKEND IS REACHABLE FROM BROWSER!</p>';
+                
+            } catch (error) {
+                results.innerHTML += `<p style="color: red;">❌ ERROR: ${error.name}: ${error.message}</p>`;
+                if (error.name === 'AbortError') {
+                    results.innerHTML += '<p>⏱️ Request timed out after 10 seconds</p>';
+                } else if (error.name === 'TypeError') {
+                    results.innerHTML += '<p>🔒 This might be a CORS issue or the backend is not running</p>';
+                }
+                results.innerHTML += '<p style="color: red; font-weight: bold;">❌ BACKEND NOT REACHABLE FROM BROWSER</p>';
+                console.error('Full error:', error);
+            }
+        }
+        
+        // Run test when page loads
+        testConnection();
+    </script>
+</body>
+</html>
